@@ -1,0 +1,20 @@
+meta {
+  name: Delete patient
+  type: http
+  seq: 17
+}
+
+delete {
+  url: {{baseUrl}}/patients/alice.smith@example.com
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 204
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}

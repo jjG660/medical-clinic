@@ -1,0 +1,36 @@
+meta {
+  name: Reject duplicate email
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/patients
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "alice.smith@example.com",
+    "password": "Initial#2026",
+    "idCardNo": "ABC123456",
+    "firstName": "Alice",
+    "lastName": "Smith",
+    "phoneNumber": "600100200",
+    "birthday": "1990-05-12"
+  }
+}
+
+assert {
+  res.status: eq 409
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}
