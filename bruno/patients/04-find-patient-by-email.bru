@@ -1,0 +1,31 @@
+meta {
+  name: Find patient by email
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/patients/alice.smith@example.com
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Response hides sensitive patient fields", function () {
+    const body = res.getBody();
+    const patients = Array.isArray(body) ? body : [body];
+    for (const patient of patients) {
+      expect(patient).to.not.have.property("password");
+      expect(patient).to.not.have.property("idCardNo");
+    }
+  });
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}
