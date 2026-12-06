@@ -1,0 +1,44 @@
+meta {
+  name: Update patient
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/patients/alice.smith@example.com
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "firstName": "Alice",
+    "lastName": "Johnson",
+    "phoneNumber": "700200300",
+    "birthday": "1990-05-12"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Response hides sensitive patient fields", function () {
+    const body = res.getBody();
+    const patients = Array.isArray(body) ? body : [body];
+    for (const patient of patients) {
+      expect(patient).to.not.have.property("password");
+      expect(patient).to.not.have.property("idCardNo");
+    }
+  });
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}
