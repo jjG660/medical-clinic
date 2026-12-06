@@ -1,6 +1,7 @@
 package com.github.jjG660.medical_clinic.model;
 
 import com.github.jjG660.medical_clinic.exception.InvalidPasswordException;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -35,6 +36,7 @@ public class Patient {
     @Setter
     private LocalDate birthday;
 
+    @Builder
     public Patient(String email, String password, String idCardNo, String firstName, String lastName, String phoneNumber, LocalDate birthday) {
         changePassword(password);
         this.email = email;
