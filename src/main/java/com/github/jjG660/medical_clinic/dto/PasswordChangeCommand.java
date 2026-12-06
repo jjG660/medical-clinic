@@ -1,6 +1,8 @@
 package com.github.jjG660.medical_clinic.dto;
 
-public record PasswordChangeCommand(String password) {
+import jakarta.validation.constraints.NotBlank;
+
+public record PasswordChangeCommand(@NotBlank(message = "password is required") String password) {
 
     @Override
     public String toString() {

@@ -47,7 +47,6 @@ public class PatientService {
 
     public Optional<PatientDto> update(String email, PatientUpdateCommand command) {
         return patientRepository.findByEmail(email).map(existing -> {
-            existing.setIdCardNo(command.idCardNo());
             existing.setFirstName(command.firstName());
             existing.setLastName(command.lastName());
             existing.setPhoneNumber(command.phoneNumber());

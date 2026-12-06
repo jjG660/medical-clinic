@@ -21,7 +21,6 @@ public class Patient {
     private String password;
 
     @ToString.Exclude
-    @Setter
     private String idCardNo;
 
     @Setter

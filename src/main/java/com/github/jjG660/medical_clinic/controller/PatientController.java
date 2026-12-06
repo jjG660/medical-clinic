@@ -5,6 +5,7 @@ import com.github.jjG660.medical_clinic.dto.PatientCreateCommand;
 import com.github.jjG660.medical_clinic.dto.PatientDto;
 import com.github.jjG660.medical_clinic.dto.PatientUpdateCommand;
 import com.github.jjG660.medical_clinic.service.PatientService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,20 +33,20 @@ public class PatientController {
     }
 
     @PostMapping
-    public ResponseEntity<PatientDto> add(@RequestBody PatientCreateCommand command) {
+    public ResponseEntity<PatientDto> add(@Valid @RequestBody PatientCreateCommand command) {
         PatientDto saved = patientService.add(command);
         return ResponseEntity.created(URI.create("/patients/" + saved.email())).body(saved);
     }
 
     @PutMapping("/{email}")
-    public ResponseEntity<PatientDto> update(@PathVariable String email, @RequestBody PatientUpdateCommand command) {
+    public ResponseEntity<PatientDto> update(@PathVariable String email, @Valid @RequestBody PatientUpdateCommand command) {
         return patientService.update(email, command)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PatchMapping("/{email}/password")
-    public ResponseEntity<PatientDto> changePassword(@PathVariable String email, @RequestBody PasswordChangeCommand command) {
+    public ResponseEntity<PatientDto> changePassword(@PathVariable String email, @Valid @RequestBody PasswordChangeCommand command) {
         return patientService.changePassword(email, command)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
