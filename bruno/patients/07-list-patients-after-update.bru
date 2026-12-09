@@ -1,0 +1,36 @@
+meta {
+  name: List patients after update
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/patients
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Response hides sensitive patient fields", function () {
+    const body = res.getBody();
+    const patients = Array.isArray(body) ? body : [body];
+    for (const patient of patients) {
+      expect(patient).to.not.have.property("password");
+      expect(patient).to.not.have.property("idCardNo");
+    }
+  });
+  test("Updated patient details are listed", function () {
+    const patient = res.getBody().find(p => p.email === "alice.smith@example.com");
+    expect(patient.lastName).to.equal("Johnson");
+    expect(patient.phoneNumber).to.equal("700200300");
+  });
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}
