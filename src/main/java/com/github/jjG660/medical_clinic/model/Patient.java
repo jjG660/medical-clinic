@@ -1,6 +1,7 @@
 package com.github.jjG660.medical_clinic.model;
 
-import com.github.jjG660.medical_clinic.exception.InvalidPasswordException;
+import com.github.jjG660.medical_clinic.exception.MedicalClinicError;
+import com.github.jjG660.medical_clinic.exception.MedicalClinicException;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
@@ -48,7 +49,7 @@ public class Patient {
 
     public void changePassword(String password) {
         if (password == null || password.isBlank()) {
-            throw new InvalidPasswordException();
+            throw new MedicalClinicException(MedicalClinicError.INVALID_PASSWORD, "Password must not be blank");
         }
         this.password = password;
     }
