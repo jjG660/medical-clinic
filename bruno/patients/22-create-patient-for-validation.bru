@@ -1,0 +1,42 @@
+meta {
+  name: Create patient for validation
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{baseUrl}}/patients
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "morgan.parker@example.com",
+    "password": "Initial#2026",
+    "idCardNo": "ABC123456",
+    "firstName": "Morgan",
+    "lastName": "Parker",
+    "phoneNumber": "600100200",
+    "birthday": "1991-04-15"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+tests {
+  test("Remember patient details", function () {
+    bru.setVar("med11PatientBefore", JSON.stringify(res.getBody()));
+  });
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}

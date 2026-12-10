@@ -1,0 +1,35 @@
+meta {
+  name: Reject missing null and blank registration fields
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{baseUrl}}/patients
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": null,
+    "password": "",
+    "idCardNo": "   ",
+    "firstName": null,
+    "lastName": "",
+    "phoneNumber": "   "
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}
