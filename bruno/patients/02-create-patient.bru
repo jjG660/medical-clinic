@@ -1,0 +1,52 @@
+meta {
+  name: Create patient
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/patients
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "alice.smith@example.com",
+    "password": "Initial#2026",
+    "idCardNo": "ABC123456",
+    "firstName": "Alice",
+    "lastName": "Smith",
+    "phoneNumber": "600100200",
+    "birthday": "1990-05-12"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+tests {
+  test("Response hides sensitive patient fields", function () {
+    const body = res.getBody();
+    const patients = Array.isArray(body) ? body : [body];
+    for (const patient of patients) {
+      expect(patient).to.not.have.property("password");
+      expect(patient).to.not.have.property("idCardNo");
+    }
+  });
+  test("Patient is created with a resource location", function () {
+    expect(res.getBody().email).to.equal("alice.smith@example.com");
+    expect(res.getBody()).to.have.property("id");
+    expect(res.getHeader("location")).to.equal("/patients/alice.smith@example.com");
+  });
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Method not supported
+  type: http
+  seq: 26
+}
+
+delete {
+  url: {{baseUrl}}/patients/email/password
+  body: json
+  auth: inherit
+}
+
+assert {
+  res.status: eq 405
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

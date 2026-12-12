@@ -1,0 +1,33 @@
+meta {
+  name: Reject null and blank update fields
+  type: http
+  seq: 23
+}
+
+put {
+  url: {{baseUrl}}/patients/morgan.parker@example.com
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "firstName": "Changed",
+    "lastName": null,
+    "phoneNumber": "   ",
+    "birthday": null
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}

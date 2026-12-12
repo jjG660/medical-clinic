@@ -1,0 +1,26 @@
+meta {
+  name: Verify rejected update changed nothing
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{baseUrl}}/patients/morgan.parker@example.com
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Rejected update preserves patient details", function () {
+    expect(res.getBody()).to.deep.equal(JSON.parse(bru.getVar("med11PatientBefore")));
+  });
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}

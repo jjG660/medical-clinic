@@ -1,0 +1,21 @@
+meta {
+  name: Invalid resource
+  type: http
+  seq: 25
+}
+
+post {
+  url: {{baseUrl}}/invalid
+  body: json
+  auth: inherit
+}
+
+assert {
+  res.status: eq 404
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

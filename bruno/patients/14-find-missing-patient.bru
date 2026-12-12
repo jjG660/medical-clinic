@@ -1,0 +1,20 @@
+meta {
+  name: Find missing patient
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/patients/missing@example.com
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 404
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}
