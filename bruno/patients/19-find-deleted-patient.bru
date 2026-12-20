@@ -1,0 +1,20 @@
+meta {
+  name: Find deleted patient
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/patients/alice.smith@example.com
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 404
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}

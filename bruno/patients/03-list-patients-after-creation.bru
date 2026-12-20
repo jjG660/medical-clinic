@@ -1,0 +1,34 @@
+meta {
+  name: List patients after creation
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/patients
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Response hides sensitive patient fields", function () {
+    const body = res.getBody();
+    const patients = Array.isArray(body) ? body : [body];
+    for (const patient of patients) {
+      expect(patient).to.not.have.property("password");
+      expect(patient).to.not.have.property("idCardNo");
+    }
+  });
+  test("Created patient is listed", function () {
+    expect(res.getBody().some(p => p.email === "alice.smith@example.com")).to.equal(true);
+  });
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}

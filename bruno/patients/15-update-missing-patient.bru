@@ -1,0 +1,33 @@
+meta {
+  name: Update missing patient
+  type: http
+  seq: 15
+}
+
+put {
+  url: {{baseUrl}}/patients/missing@example.com
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "firstName": "Alice",
+    "lastName": "Johnson",
+    "phoneNumber": "700200300",
+    "birthday": "1990-05-12"
+  }
+}
+
+assert {
+  res.status: eq 404
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}

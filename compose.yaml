@@ -1,0 +1,21 @@
+name: medical-clinic
+services:
+  postgres:
+    image: postgres:16
+    container_name: medical-clinic-db
+    environment:
+      POSTGRES_DB: medical-clinic
+      POSTGRES_USER: medicalclinic
+      POSTGRES_PASSWORD: medicalclinic
+    ports:
+      - "5433:5432"
+    volumes:
+      - bookstore-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookstore -d bookstore"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  bookstore-data:

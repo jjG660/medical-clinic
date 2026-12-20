@@ -1,0 +1,33 @@
+meta {
+  name: bad request - invalid JSON
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{baseUrl}}/patients
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "email": "alice.smith@example.com",
+    "password": "Initial#2026",
+    "idCardNo": "ABC123456",
+    "firstName": "Alice",
+    "lastName": "Smith",
+    "phoneNumber": "600100200",
+    "birthday": "1990-05-12",
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
