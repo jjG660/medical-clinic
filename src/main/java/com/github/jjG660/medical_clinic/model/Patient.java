@@ -2,38 +2,47 @@ package com.github.jjG660.medical_clinic.model;
 
 import com.github.jjG660.medical_clinic.exception.MedicalClinicError;
 import com.github.jjG660.medical_clinic.exception.MedicalClinicException;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
+import jakarta.persistence.*;
+import lombok.*;
 
 import java.time.LocalDate;
 
 @Getter
 @ToString
+@Entity
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Table(name = "patients")
 public class Patient {
 
-    @Setter
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, unique = true)
     private String email;
 
     @ToString.Exclude
+    @Column(nullable = false)
     private String password;
 
     @ToString.Exclude
+    @Column(nullable = false)
     private String idCardNo;
 
     @Setter
+    @Column(nullable = false)
     private String firstName;
 
     @Setter
+    @Column(nullable = false)
     private String lastName;
 
     @Setter
+    @Column(nullable = false)
     private String phoneNumber;
 
     @Setter
+    @Column(nullable = false)
     private LocalDate birthday;
 
     @Builder
